@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "daily_time": "09:30",
+  "notifications": false,
+  "tasks": [
+    {
+      "id": "miyoushe"
+    }
+  ]
+}

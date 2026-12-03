@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "yonghui-local": {
+      "repo": "CHERWING/CHERWIN_SCRIPTS",
+      "revision": "fc39ef5c83e79a5fbe816866f48ca9e4db898a24",
+      "kind": "external",
+      "install": []
+    }
+  },
+  "tasks": [
+    {
+      "id": "yonghui",
+      "name": "永辉生活",
+      "source": "yonghui-local",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/yonghui_adapter.py"
+      ],
+      "files": [
+        "adapters/yonghui_adapter.py",
+        "adapters/yonghui_login.py"
+      ],
+      "env": [
+        "YONGHUI_CONFIG"
+      ],
+      "actions": [
+        "提交积分签到并查询积分任务、成长值任务、组队、试用、助力券和旧周年活动"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^YONGHUI COMPLETED$"
+        ],
+        "failed": [
+          "^YONGHUI FAILED$"
+        ]
+      }
+    }
+  ]
+}

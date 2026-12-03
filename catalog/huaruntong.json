@@ -1,0 +1,69 @@
+{
+  "sources": {
+    "hrt-lcmovie": {
+      "repo": "lcmovie/YYB-GO-Script-i",
+      "revision": "f7e099ec2f432863b895d3dc3e9e5e31676b48d8",
+      "kind": "python",
+      "install": [
+        [
+          "requests",
+          "pycryptodome"
+        ]
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "huaruntong-wx",
+      "name": "华润通·微信版",
+      "source": "hrt-lcmovie",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/huaruntong_adapter.py",
+        "wx-script/hrt.py"
+      ],
+      "files": [
+        "wx-script/hrt.py"
+      ],
+      "env": [
+        "HRT_TOKEN"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^HRT COMPLETED$"
+        ],
+        "already": [
+          "^HRT ALREADY$"
+        ],
+        "failed": [
+          "^HRT FAILED$"
+        ]
+      },
+      "alternatives": [
+        {
+          "source": "zaizai",
+          "argv": [
+            "{python}",
+            "script/huaruntong/huaruntong_wx/main.py"
+          ],
+          "files": [
+            "config/token.json"
+          ],
+          "env": [],
+          "status": "untested",
+          "config_key": "huaruntong.huaruntong_wx",
+          "trusted_exit": false,
+          "result": {
+            "completed": [
+              "^✅ 签到成功$"
+            ],
+            "failed": [
+              "^❌ 签到失败:"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

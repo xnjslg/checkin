@@ -1,0 +1,74 @@
+{
+  "sources": {},
+  "tasks": [
+    {
+      "id": "sf",
+      "name": "顺丰速运",
+      "source": "leaflow",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/sf_adapter.py",
+        "SFSU_checkin.py"
+      ],
+      "files": [
+        "SFSU_checkin.py"
+      ],
+      "env": [
+        "SF_AUTH"
+      ],
+      "optional_env": [
+        "SF_YYB_CONFIG"
+      ],
+      "actions": [
+        "执行每日、每周、每月点击浏览任务并领取积分"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^SF COMPLETED$"
+        ],
+        "already": [
+          "^SF ALREADY$"
+        ],
+        "login": [
+          "^SF LOGIN$"
+        ],
+        "failed": [
+          "^SF FAILED$"
+        ]
+      },
+      "alternatives": [
+        {
+          "source": "zaizai",
+          "argv": [
+            "{python}",
+            "script/sf/main.py"
+          ],
+          "files": [
+            "config/token.json"
+          ],
+          "env": [],
+          "status": "untested",
+          "config_key": "sf",
+          "trusted_exit": false,
+          "actions": [
+            "执行积分任务和领取积分奖励"
+          ],
+          "result": {
+            "completed": [
+              "\\[[^\\]]+\\] 签到成功！连续签到 \\d+ 天$"
+            ],
+            "already": [
+              "\\[[^\\]]+\\] 今日已完成签到，连续签到 \\d+ 天$"
+            ],
+            "failed": [
+              "\\[[^\\]]+\\] (?:分享登录失败|签到失败):",
+              "任务执行异常:",
+              "账号配置异常:"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

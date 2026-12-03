@@ -1,0 +1,89 @@
+{
+  "sources": {
+    "jd-litre": {
+      "repo": "Litre-WU/SignIn-Skill",
+      "revision": "e7a20b34c21328acb2490010063eee0066bb3195",
+      "kind": "python",
+      "install": []
+    }
+  },
+  "tasks": [
+    {
+      "id": "jd",
+      "name": "京东·京豆签到",
+      "source": "jd-litre",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/jd_adapter.py",
+        "scripts/jd_web_signin.py"
+      ],
+      "files": [
+        "scripts/jd_web_signin.py",
+        "scripts/_jd_sign_cli.js",
+        "scripts/_jd_node_harness.js",
+        "scripts/_jd_jssec.dec.js"
+      ],
+      "env": [
+        "JD_AUTH"
+      ],
+      "actions": [
+        "签到前挂载京豆任务并领取可能附带的京豆奖励",
+        "互动中心签到、浏览、关注店铺任务及使用已有机会抽奖",
+        "领取已有订单的购物返豆及符合条件的首次领奖奖励"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^JD COMPLETED$"
+        ],
+        "already": [
+          "^JD ALREADY$"
+        ],
+        "login": [
+          "^JD LOGIN$"
+        ],
+        "failed": [
+          "^JD FAILED$"
+        ]
+      },
+      "optional_env": [
+        "JD_EXTRA_TASKS"
+      ]
+    },
+    {
+      "id": "jd-farm",
+      "name": "京东·东东农场",
+      "source": "jd-litre",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/jd_farm_adapter.py",
+        "scripts/jd_farm.py"
+      ],
+      "files": [
+        "scripts/jd_farm.py"
+      ],
+      "env": [
+        "JD_FARM_AUTH"
+      ],
+      "actions": [
+        "领取每日免费水和已达标任务水滴",
+        "使用现有水滴浇灌已选作物，单次运行最多40次"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^JD_FARM COMPLETED$"
+        ],
+        "already": [
+          "^JD_FARM ALREADY$"
+        ],
+        "login": [
+          "^JD_FARM LOGIN$"
+        ],
+        "failed": [
+          "^JD_FARM FAILED$"
+        ]
+      }
+    }
+  ]
+}

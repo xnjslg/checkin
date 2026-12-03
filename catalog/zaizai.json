@@ -1,0 +1,470 @@
+{
+  "sources": {
+    "zaizai": {
+      "repo": "Cat-zaizai/ZaiZaiCat-Checkin",
+      "revision": "8fbb548d2ebf95eb7c5615eccb55e8337f4d9388",
+      "kind": "python",
+      "install": [
+        [
+          "requests",
+          "pycryptodome",
+          "PyExecJS==1.5.1",
+          "Pillow",
+          "cryptography"
+        ]
+      ]
+    },
+    "smzdm-hex": {
+      "repo": "hex-ci/smzdm_script",
+      "revision": "7132c0c13788b72506a89898c32ab62aa8b3b95a",
+      "kind": "python"
+    }
+  },
+  "tasks": [
+    {
+      "id": "enshan",
+      "name": "恩山无线论坛",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "ENSHAN"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "ENSHAN",
+      "trusted_exit": false,
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      }
+    },
+    {
+      "id": "kanxue",
+      "name": "看雪论坛",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/kanxue/sign_in.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "kanxue.kanxue",
+      "trusted_exit": false,
+      "result": {
+        "login": [
+          "账号 \\[[^\\]]+\\] cookie或csrf_token为空$"
+        ],
+        "failed": [
+          "账号 \\[[^\\]]+\\] 签到(?:失败|异常):"
+        ]
+      }
+    },
+    {
+      "id": "shyp",
+      "name": "上海杨浦",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/shyp/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "shyp",
+      "trusted_exit": false,
+      "actions": [
+        "上报阅读和观看任务",
+        "收藏、评论和分享内容以完成积分任务"
+      ],
+      "result": {
+        "login": [
+          "账号 .+ (?:缺少token信息|token无效，跳过该账号)$"
+        ],
+        "failed": [
+          "❌ 失败: [1-9]\\d* 个账号$"
+        ]
+      }
+    },
+    {
+      "id": "huaruntong-999",
+      "name": "华润通·万象星",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/huaruntong/999/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "huaruntong.999",
+      "trusted_exit": false,
+      "actions": [
+        "提交每日答题"
+      ],
+      "result": {
+        "completed": [
+          "^✅ 答题成功!$"
+        ],
+        "failed": [
+          "^❌ (?:答题失败|获取题目失败):",
+          "题目数据为空",
+          "未找到正确答案"
+        ]
+      }
+    },
+    {
+      "id": "huaruntong-ole",
+      "name": "华润通·Ole’",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/ole_adapter.py"
+      ],
+      "files": [
+        "script/huaruntong/ole/api.py"
+      ],
+      "env": [
+        "OLE_AUTH"
+      ],
+      "status": "untested",
+      "trusted_exit": false,
+      "result": {
+        "completed": [
+          "^OLE COMPLETED$"
+        ],
+        "already": [
+          "^OLE ALREADY$"
+        ],
+        "failed": [
+          "^OLE FAILED$"
+        ]
+      }
+    },
+    {
+      "id": "huaruntong-wenti",
+      "name": "华润通·文体未来荟",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/huaruntong/wentiweilaihui/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "huaruntong.wentiweilaihui",
+      "trusted_exit": false,
+      "result": {
+        "completed": [
+          "^✓ 签到成功: (?!今日已签到$).+$"
+        ],
+        "already": [
+          "^✓ 签到成功: 今日已签到$"
+        ],
+        "failed": [
+          "^✗ 签到失败:"
+        ]
+      }
+    },
+    {
+      "id": "erke",
+      "name": "鸿星尔克",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/erke_adapter.py",
+        "script/erke/api.py"
+      ],
+      "files": [
+        "script/erke/api.py"
+      ],
+      "env": [
+        "ERKE_AUTH"
+      ],
+      "actions": [],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^ERKE COMPLETED$"
+        ],
+        "already": [
+          "^ERKE ALREADY$"
+        ],
+        "failed": [
+          "^ERKE FAILED$"
+        ]
+      },
+      "alternatives": [
+        {
+          "source": "zaizai",
+          "argv": [
+            "{python}",
+            "script/erke/main.py"
+          ],
+          "files": [
+            "config/token.json"
+          ],
+          "env": [],
+          "status": "untested",
+          "config_key": "erke",
+          "trusted_exit": false,
+          "result": {
+            "completed": [
+              " - 成功: [1-9]\\d*$"
+            ],
+            "already": [
+              "\\[[^\\]]+\\] 今日已签到$"
+            ],
+            "failed": [
+              " - 失败: [1-9]\\d*$",
+              "\\[[^\\]]+\\] 签到失败:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wps",
+      "name": "WPS Office",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/wps/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "wps",
+      "trusted_exit": false,
+      "actions": [
+        "福利页会员试用和打卡",
+        "消耗活动抽奖机会"
+      ],
+      "result": {
+        "completed": [
+          "\\| 执行成功: [1-9]\\d*$"
+        ],
+        "login": [
+          "\\[[^\\]]+\\] 登录态已失效，停止执行该账号后续页面任务$"
+        ],
+        "failed": [
+          "\\| 执行失败: [1-9]\\d*$"
+        ]
+      }
+    },
+    {
+      "id": "smzdm",
+      "name": "什么值得买",
+      "source": "smzdm-hex",
+      "argv": [
+        "{executable}",
+        "{project_root}/adapters/smzdm_adapter.cjs"
+      ],
+      "files": [
+        "bot.js",
+        "smzdm_checkin.js",
+        "smzdm_task.js",
+        "library_task.js"
+      ],
+      "env": [
+        "SMZDM_COOKIE"
+      ],
+      "status": "untested",
+      "trusted_exit": false,
+      "actions": [
+        "免费文章浏览及领奖；现金奖励可能由官方自动发起提现"
+      ],
+      "result": {
+        "completed": [
+          "^SMZDM COMPLETED$"
+        ],
+        "already": [
+          "^SMZDM ALREADY$"
+        ],
+        "login": [
+          "^SMZDM LOGIN$"
+        ],
+        "failed": [
+          "^SMZDM FAILED$"
+        ]
+      },
+      "optional_env": [
+        "SMZDM_USER_AGENT_WEB",
+        "SMZDM_SK",
+        "SMZDM_BROWSE"
+      ],
+      "alternatives": [
+        {
+          "source": "zaizai",
+          "argv": [
+            "{python}",
+            "script/smzdm/sign_daily_task/main.py"
+          ],
+          "files": [
+            "config/token.json"
+          ],
+          "config_key": "smzdm",
+          "status": "untested"
+        }
+      ]
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/workbuddy/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "workbuddy",
+      "trusted_exit": false,
+      "result": {
+        "completed": [
+          "✅ .+ 签到成功$"
+        ],
+        "already": [
+          "✅ .+ 今日已签到$"
+        ],
+        "login": [
+          "账号配置中缺少 access_token$"
+        ],
+        "failed": [
+          " - 签到失败: [1-9]\\d*$",
+          "❌ .+ 签到失败:",
+          "❌ 处理账号时发生异常:"
+        ]
+      }
+    },
+    {
+      "id": "trae",
+      "name": "Trae CN",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/trae/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "known-blocked",
+      "config_key": "trae",
+      "trusted_exit": false
+    },
+    {
+      "id": "agentrouter",
+      "name": "Agent Router",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/agentrouter/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "agentrouter",
+      "trusted_exit": false,
+      "actions": [
+        "通过用户配置的 GitHub 会话发起 OAuth，并可能提交站点授权"
+      ],
+      "result": {
+        "already": [
+          "✅ .+: 登录成功，今日已签到(?:（当前余额 [^）]+）)?$"
+        ],
+        "failed": [
+          "❌ .+: .+$"
+        ]
+      }
+    },
+    {
+      "id": "itsk",
+      "name": "软天空",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/itsk/main.py"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "itsk",
+      "trusted_exit": false,
+      "result": {
+        "completed": [
+          "✅ .+ 签到成功(?: .+)?$"
+        ],
+        "already": [
+          "✅ .+ 今日已签到$"
+        ],
+        "login": [
+          "❌ .+ (?:账号配置中既无 access_token 也未配置账密|令牌已过期且未配置账密，.+)$"
+        ],
+        "failed": [
+          " - 签到失败: [1-9]\\d*$",
+          "❌ .+ 签到失败:",
+          "❌ 处理账号时发生异常:"
+        ]
+      }
+    },
+    {
+      "id": "dachao",
+      "name": "大潮 App",
+      "source": "zaizai",
+      "argv": [
+        "{python}",
+        "script/dachao/main.py",
+        "--mode",
+        "sign"
+      ],
+      "files": [
+        "config/token.json"
+      ],
+      "env": [],
+      "status": "untested",
+      "config_key": "dachao",
+      "trusted_exit": false,
+      "actions": [
+        "仅当账号配置签到抽奖活动时自动抽奖"
+      ],
+      "result": {
+        "completed": [
+          "\\[[^\\]]+\\] 签到成功，连续签到 \\d+ 天$"
+        ],
+        "already": [
+          "\\[[^\\]]+\\] 今日已签到，连续签到 \\d+ 天$"
+        ],
+        "failed": [
+          "\\[[^\\]]+\\] 签到失败:",
+          "处理账号 .+ 时发生错误:",
+          "账号配置异常:"
+        ]
+      }
+    }
+  ]
+}

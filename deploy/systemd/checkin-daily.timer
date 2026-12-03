@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily checkin at 09:30 Asia/Shanghai
+
+[Timer]
+OnCalendar=*-*-* 09:30:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=0
+Unit=checkin-daily.service
+
+[Install]
+WantedBy=timers.target

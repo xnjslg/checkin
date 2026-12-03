@@ -1,0 +1,206 @@
+{
+  "sources": {
+    "sitoi": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "bilitool": {
+      "path": ".runtime/apps/bilitool/linux-x64",
+      "executable": ".runtime/apps/bilitool/linux-x64/Ray.BiliBiliTool.Console"
+    },
+    "ncmm": {
+      "path": ".runtime/apps/ncmm",
+      "executable": ".runtime/apps/ncmm/ncmm"
+    },
+    "leaflow": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "hub": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "zaizai": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "miyoushe": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "wps-sign": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "hrt-lcmovie": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "jd-litre": {
+      "python": "~/miniconda3/envs/checkin/bin/python"
+    },
+    "didi-hudiemon": {
+      "executable": "/usr/bin/node"
+    }
+  },
+  "tasks": {
+    "tieba": {
+      "enabled": false
+    },
+    "v2ex": {
+      "enabled": false
+    },
+    "acfun": {
+      "enabled": false
+    },
+    "iqiyi": {
+      "enabled": false
+    },
+    "kgqq": {
+      "enabled": false
+    },
+    "youdao": {
+      "enabled": false
+    },
+    "fnnasclub": {
+      "enabled": false
+    },
+    "aolaxing": {
+      "enabled": false
+    },
+    "baidu-search": {
+      "enabled": false
+    },
+    "imaotai": {
+      "enabled": false
+    },
+    "mimotion": {
+      "enabled": false
+    },
+    "bilibili": {
+      "enabled": false
+    },
+    "netease-music": {
+      "enabled": false
+    },
+    "leaflow": {
+      "enabled": false
+    },
+    "aliyun": {
+      "enabled": false
+    },
+    "baidu-netdisk": {
+      "enabled": false
+    },
+    "quark": {
+      "enabled": false
+    },
+    "tianyi": {
+      "enabled": false,
+      "source": "wps-sign",
+      "env_file": "secrets/tianyi.json",
+      "allow_actions": false,
+      "timeout": 240
+    },
+    "caiyun": {
+      "enabled": false
+    },
+    "tastin": {
+      "enabled": false
+    },
+    "genshin": {
+      "enabled": false
+    },
+    "glados": {
+      "enabled": false
+    },
+    "passnat": {
+      "enabled": false
+    },
+    "sf": {
+      "enabled": false,
+      "source": "leaflow",
+      "env_file": "secrets/sf.json",
+      "allow_actions": false,
+      "timeout": 240
+    },
+    "enshan": {
+      "enabled": false
+    },
+    "kanxue": {
+      "enabled": false
+    },
+    "shyp": {
+      "enabled": false
+    },
+    "huaruntong-999": {
+      "enabled": false
+    },
+    "huaruntong-wx": {
+      "enabled": false,
+      "env_file": "secrets/huaruntong-wx.json",
+      "timeout": 150
+    },
+    "huaruntong-ole": {
+      "enabled": false,
+      "env_file": "secrets/huaruntong-ole.json",
+      "timeout": 150
+    },
+    "huaruntong-wenti": {
+      "enabled": false
+    },
+    "erke": {
+      "enabled": false
+    },
+    "wps": {
+      "enabled": false
+    },
+    "smzdm": {
+      "enabled": false
+    },
+    "workbuddy": {
+      "enabled": false
+    },
+    "trae": {
+      "enabled": false
+    },
+    "agentrouter": {
+      "enabled": false
+    },
+    "itsk": {
+      "enabled": false
+    },
+    "dachao": {
+      "enabled": false
+    },
+    "miyoushe": {
+      "enabled": false,
+      "env_file": "secrets/miyoushe.json",
+      "timeout": 300,
+      "allow_actions": false
+    },
+    "jd": {
+      "enabled": false,
+      "env_file": "secrets/jd.json",
+      "allow_actions": false,
+      "timeout": 300
+    },
+    "jd-farm": {
+      "enabled": false,
+      "env_file": "secrets/jd-farm.json",
+      "allow_actions": false,
+      "timeout": 360
+    },
+    "didi": {
+      "enabled": false,
+      "env_file": "secrets/didi.json",
+      "allow_actions": false,
+      "timeout": 360
+    },
+    "xiaomi-mijin": {
+      "enabled": false,
+      "allow_actions": false,
+      "env_file": "secrets/xiaomi-mijin.json",
+      "timeout": 480
+    },
+    "xiaomi-youpin": {
+      "enabled": false,
+      "allow_actions": false,
+      "env_file": "secrets/xiaomi-youpin.json",
+      "timeout": 480
+    }
+  }
+}

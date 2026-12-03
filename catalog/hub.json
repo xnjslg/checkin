@@ -1,0 +1,380 @@
+{
+  "sources": {
+    "hub": {
+      "repo": "diaomaodou/checkin-script-hub",
+      "revision": "c5f8bbed716e6774a023f1dfbe0abdce58ab29ba",
+      "kind": "python",
+      "install": [
+        [
+          "requests"
+        ]
+      ]
+    },
+    "ggb": {
+      "repo": "GGBondHere/QingLongScripts",
+      "revision": "79238495c2489b52a6cc001ba9d6703ae6d57955",
+      "kind": "python",
+      "install": [
+        [
+          "requests"
+        ]
+      ]
+    },
+    "caiyun-go": {
+      "repo": "3238614968/caiyun",
+      "revision": "4044ac75cc1b37258c9d8e745402029f8dcaeaf5",
+      "kind": "python",
+      "install": [
+        [
+          "requests"
+        ]
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "aliyun",
+      "name": "阿里云盘",
+      "source": "hub",
+      "argv": [
+        "{python}",
+        "aliyunpan_checkin.py"
+      ],
+      "files": [
+        "aliyunpan_checkin.py"
+      ],
+      "env": [
+        "ALIYUN_REFRESH_TOKEN"
+      ],
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false",
+        "PRIVACY_MODE": "true",
+        "SHOW_TOKEN_IN_NOTIFICATION": "false",
+        "AUTO_UPDATE_TOKEN": "false"
+      },
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^✅ 签到成功$"
+        ],
+        "login": [
+          "^❌ 错误原因: refresh_token已过期，需要重新登录获取$"
+        ],
+        "failed": [
+          "^❌ (?:签到失败(?::|$)|签到异常:|账号\\d+: 执行异常)|^📢 阿里云盘账号\\d+签到失败$"
+        ]
+      }
+    },
+    {
+      "id": "baidu-netdisk",
+      "name": "百度网盘",
+      "source": "ggb",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/baidu_adapter.py",
+        "scripts/baidupan.py"
+      ],
+      "files": [
+        "scripts/baidupan.py"
+      ],
+      "env": [
+        "BAIDU_COOKIE"
+      ],
+      "env_defaults": {},
+      "status": "untested",
+      "actions": [
+        "自动提交会员每日答题"
+      ],
+      "result": {
+        "completed": [
+          "^BAIDU COMPLETED$"
+        ],
+        "already": [
+          "^BAIDU ALREADY$"
+        ],
+        "failed": [
+          "^BAIDU FAILED$"
+        ]
+      },
+      "optional_env": [
+        "BAIDU_DEVICE_ID"
+      ],
+      "alternatives": [
+        {
+          "source": "hub",
+          "argv": [
+            "{python}",
+            "baiduwangpan_checkin.py"
+          ],
+          "files": [
+            "baiduwangpan_checkin.py"
+          ],
+          "env": [
+            "BAIDU_COOKIE"
+          ],
+          "env_defaults": {
+            "RANDOM_SIGNIN": "false",
+            "PRIVACY_MODE": "true"
+          },
+          "status": "untested",
+          "result": {
+            "completed": [
+              "^📝 签到: 签到成功，获得\\d+积分$"
+            ],
+            "failed": [
+              "^📝 签到: (?:签到失败|签到请求超时|签到请求异常|网络连接错误)|^🤔 答题: (?:答题失败|答题请求异常)|^⚠️ (?:未找到日常问题或答案|获取日常问题失败|获取问题请求异常)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "quark",
+      "name": "夸克网盘",
+      "source": "hub",
+      "argv": [
+        "{python}",
+        "quark_signin.py"
+      ],
+      "files": [
+        "quark_signin.py"
+      ],
+      "env": [
+        "QUARK_COOKIE"
+      ],
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false"
+      },
+      "status": "untested",
+      "result": {
+        "completed": [
+          "📅 今日签到\\+\\d+MB，连签进度\\([^\\r\\n)]*\\)✅$"
+        ],
+        "already": [
+          "📅 今日已签到\\+\\d+MB，连签进度\\([^\\r\\n)]*\\)✅$"
+        ],
+        "login": [
+          "❌ (?:该账号登录失败，cookie无效或已失效|cookie中未找到移动端参数)"
+        ],
+        "failed": [
+          "❌ (?:获取签到状态失败|签到失败)[：:]"
+        ]
+      }
+    },
+    {
+      "id": "caiyun",
+      "name": "移动云盘",
+      "source": "caiyun-go",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/caiyun_adapter.py"
+      ],
+      "files": [
+        "backend/internal/core/auth/h5_signature.go",
+        "backend/internal/core/auth/h5_session.go",
+        "backend/internal/core/api/caiyun_signin_tasks.go"
+      ],
+      "env": [
+        "CAIYUN_PHONE",
+        "CAIYUN_AUTH"
+      ],
+      "env_defaults": {},
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^CAIYUN COMPLETED$"
+        ],
+        "already": [
+          "^CAIYUN ALREADY$"
+        ],
+        "failed": [
+          "^CAIYUN FAILED$"
+        ]
+      },
+      "alternatives": [
+        {
+          "source": "hub",
+          "argv": [
+            "{python}",
+            "-c",
+            "import runpy, sys; sys.modules['freeproxy_helper'] = None; runpy.run_path(sys.argv[1], run_name='__main__')",
+            "caiyun_checkin.py"
+          ],
+          "files": [
+            "caiyun_checkin.py"
+          ],
+          "env": [
+            "CAIYUN_PHONE",
+            "CAIYUN_AUTH"
+          ],
+          "env_defaults": {
+            "RANDOM_SIGNIN": "false",
+            "USE_CN_PROXY": "off",
+            "PRIVACY_MODE": "true"
+          },
+          "status": "untested",
+          "result": {
+            "completed": [
+              "^✅ 账号\\d+: ✅ 签到成功(?:，获得 \\d+ 个云朵)?$"
+            ],
+            "already": [
+              "^📅 账号\\d+: 📅 今日已签到(?:，本月累计获得 \\d+ 个云朵)?$"
+            ],
+            "failed": [
+              "^❌ 账号\\d+: (?:获取 (?:ssoToken|jwtToken) 失败|查询签到状态失败|查询异常|签到失败|签到异常|登录请求超时|网络连接错误|登录异常|执行异常|处理异常)|^令牌交换失败，无法完成签到$|^❌ 账号数量不匹配:"
+            ]
+          }
+        }
+      ],
+      "optional_env": [
+        "CAIYUN_EXTRA_TASKS",
+        "CAIYUN_MAIL_TO",
+        "CAIYUN_DEVICE_ID",
+        "CAIYUN_MAIL_APPROVED_TO"
+      ],
+      "actions": [
+        "按配置上传临时文件、创建并撤销分享链接、临时文件移入回收站",
+        "向指定邮箱发测试邮件",
+        "抽抽乐每日最多3次、逐次核对余额，微信抽奖只使用已确认的首次免费机会"
+      ]
+    },
+    {
+      "id": "tastin",
+      "name": "塔斯汀汉堡",
+      "source": "hub",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/tastin_adapter.py",
+        "tsthb_checkin.py"
+      ],
+      "files": [
+        "tsthb_checkin.py"
+      ],
+      "env": [
+        "tsthbck"
+      ],
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false",
+        "USE_CN_PROXY": "off"
+      },
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^TASTIN_ACCOUNT \\d+ COMPLETED \\[.*\\]$"
+        ],
+        "already": [
+          "^TASTIN_ACCOUNT \\d+ ALREADY \\[.*\\]$"
+        ],
+        "login": [
+          "^TASTIN_ACCOUNT \\d+ LOGIN \\[.*\\]$"
+        ],
+        "failed": [
+          "^TASTIN_ACCOUNT \\d+ FAILED \\[.*\\]$"
+        ]
+      }
+    },
+    {
+      "id": "genshin",
+      "name": "原神（米游社）",
+      "source": "hub",
+      "argv": [
+        "{python}",
+        "-c",
+        "import runpy, sys; sys.modules['freeproxy_helper'] = None; runpy.run_path(sys.argv[1], run_name='__main__')",
+        "genshin_checkin.py"
+      ],
+      "files": [
+        "genshin_checkin.py"
+      ],
+      "env": [
+        "GENSHIN_COOKIE"
+      ],
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false",
+        "USE_CN_PROXY": "off",
+        "PRIVACY_MODE": "true",
+        "DAMAGOU_USERKEY": ""
+      },
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^✅ 账号\\d+: .+ 签到成功，奖励 "
+        ],
+        "already": [
+          "^📅 账号\\d+: .+ 今日已签到，奖励 "
+        ],
+        "login": [
+          "^❌ 账号\\d+: Cookie 缺少 cookie_token/cookie_token_v2"
+        ],
+        "failed": [
+          "^❌ 账号\\d+: (?:.+ 签到失败:|未获取到原神角色|网络错误:|执行异常:)|^⚠️ 账号\\d+: .+ (?:首次绑定|触发验证码)"
+        ]
+      }
+    },
+    {
+      "id": "glados",
+      "name": "GLaDOS",
+      "source": "hub",
+      "argv": [
+        "{python}",
+        "glados_checkin.py"
+      ],
+      "files": [
+        "glados_checkin.py"
+      ],
+      "env": [
+        "GLADOS_COOKIE"
+      ],
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false",
+        "PRIVACY_MODE": "true"
+      },
+      "status": "untested",
+      "trusted_exit": true,
+      "result": {
+        "completed": [
+          "^账号\\d+: ✅ 签到成功，"
+        ],
+        "already": [
+          "^账号\\d+: 📅 今日已签到$"
+        ],
+        "login": [
+          "^账号\\d+: ❌ 会话或设备校验被拒绝"
+        ],
+        "failed": [
+          "^账号\\d+: ❌ (?!会话或设备校验被拒绝)|^❌ 账号\\d+: 执行异常:"
+        ]
+      }
+    },
+    {
+      "id": "passnat",
+      "name": "PassNAT",
+      "source": "hub",
+      "argv": [
+        "{python}",
+        "passnat_checkin.py"
+      ],
+      "files": [
+        "passnat_checkin.py"
+      ],
+      "env": [
+        "PASSNAT_SK"
+      ],
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false"
+      },
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^\\s*\\[账号\\d+\\] ✅ 签到成功$"
+        ],
+        "already": [
+          "^\\s*\\[账号\\d+\\] ℹ️ 今日已签到$"
+        ],
+        "failed": [
+          "^\\s*\\[账号\\d+\\] ❌ 签到失败 \\(code="
+        ]
+      }
+    }
+  ]
+}

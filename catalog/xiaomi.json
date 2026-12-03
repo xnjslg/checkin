@@ -1,0 +1,76 @@
+{
+  "sources": {},
+  "tasks": [
+    {
+      "id": "xiaomi-mijin",
+      "name": "小米商城·米金",
+      "source": "jd-litre",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/xiaomi_adapter.py",
+        "mijin",
+        "scripts/xm_mijin.py"
+      ],
+      "files": [
+        "scripts/xm_mijin.py",
+        "scripts/_mishop_client.py"
+      ],
+      "env": [
+        "XIAOMI_AUTH"
+      ],
+      "actions": [
+        "米金签到与免费浏览任务领奖"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^XIAOMI (COMPLETED|PARTIAL)$"
+        ],
+        "already": [
+          "^XIAOMI ALREADY$"
+        ],
+        "login": [
+          "^XIAOMI LOGIN$"
+        ],
+        "failed": [
+          "^XIAOMI (FAILED|PARTIAL)$"
+        ]
+      }
+    },
+    {
+      "id": "xiaomi-youpin",
+      "name": "小米有品·红包签到",
+      "source": "jd-litre",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/xiaomi_adapter.py",
+        "youpin",
+        "scripts/yp_rpsign.py"
+      ],
+      "files": [
+        "scripts/yp_rpsign.py"
+      ],
+      "env": [
+        "XIAOMI_AUTH"
+      ],
+      "actions": [
+        "每日红包签到"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^XIAOMI (COMPLETED|PARTIAL)$"
+        ],
+        "already": [
+          "^XIAOMI ALREADY$"
+        ],
+        "login": [
+          "^XIAOMI LOGIN$"
+        ],
+        "failed": [
+          "^XIAOMI (FAILED|PARTIAL)$"
+        ]
+      }
+    }
+  ]
+}

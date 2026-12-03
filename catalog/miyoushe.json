@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "miyoushe": {
+      "repo": "idk500/zzzod-plugin-mys-checkin",
+      "revision": "20eb25c3b519183c618af3bf48a818c4086baf7a",
+      "kind": "python",
+      "install": [
+        [
+          "requests"
+        ]
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "miyoushe",
+      "name": "米游社签到与日常任务（米游币）",
+      "source": "miyoushe",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/miyoushe_adapter.py",
+        "mys_checkin/vendor/checkin.py"
+      ],
+      "files": [
+        "mys_checkin/vendor/checkin.py"
+      ],
+      "env": [
+        "MIYOUSHE_AUTH"
+      ],
+      "actions": [
+        "浏览帖子",
+        "点赞帖子并保留点赞",
+        "获取帖子分享链接"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^MIYOUSHE COMPLETED$"
+        ],
+        "already": [
+          "^MIYOUSHE ALREADY$"
+        ],
+        "login": [
+          "^MIYOUSHE LOGIN$"
+        ],
+        "failed": [
+          "^MIYOUSHE FAILED$"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "sources": {
+    "sitoi": {
+      "repo": "Sitoi/dailycheckin",
+      "revision": "135cc236e59ac4f14bcddc44acb3cbb3ed6010b5",
+      "kind": "python",
+      "install": [
+        [
+          "."
+        ]
+      ]
+    },
+    "bilitool": {
+      "repo": "RayWangQvQ/BiliBiliToolPro",
+      "revision": "b7fa477e547f82fd29ef5671da6ec74ffec3df65",
+      "kind": "external",
+      "install": []
+    },
+    "ncmm": {
+      "repo": "3899/ncmm",
+      "revision": "115cf4bd572b9a6d41b4558993c4c345efed311b",
+      "kind": "external",
+      "install": []
+    },
+    "leaflow": {
+      "repo": "agluo/ql-script-hub",
+      "revision": "fd63d85f7bb059b7963d1b55f1197dbaf44e2d2c",
+      "kind": "python",
+      "install": [
+        [
+          "requests"
+        ]
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "tieba",
+      "name": "百度贴吧",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "TIEBA"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^【.*】吧\\(\\d+/\\d+\\) 签到成功(?:，第\\d+个签到)?$"
+        ],
+        "already": [
+          "^【.*】吧\\(\\d+/\\d+\\) (?:今日已签到|今天已经签到)[。！!]?$"
+        ],
+        "failed": [
+          "^第 \\d+ 个账号: ❌",
+          "^【.*】吧\\(\\d+/\\d+\\) (?:签到失败，错误:|签到异常:|贴吧已被屏蔽)"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "TIEBA"
+    },
+    {
+      "id": "v2ex",
+      "name": "V2EX",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "V2EX"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "V2EX"
+    },
+    {
+      "id": "acfun",
+      "name": "AcFun",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "ACFUN"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "actions": [
+        "点赞、发送弹幕、投蕉"
+      ],
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "ACFUN"
+    },
+    {
+      "id": "iqiyi",
+      "name": "爱奇艺",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "IQIYI"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "actions": [
+        "领取会员权益和参与抽奖"
+      ],
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "IQIYI"
+    },
+    {
+      "id": "kgqq",
+      "name": "全民 K 歌",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "KGQQ"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "KGQQ"
+    },
+    {
+      "id": "youdao",
+      "name": "有道云笔记",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "YOUDAO"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "YOUDAO"
+    },
+    {
+      "id": "fnnasclub",
+      "name": "飞牛 NAS 社区",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "FNNASCLUB"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "FNNASCLUB"
+    },
+    {
+      "id": "aolaxing",
+      "name": "奥拉星",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "AOLAXING"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "known-blocked",
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "AOLAXING"
+    },
+    {
+      "id": "baidu-search",
+      "name": "百度搜索资源平台",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "BAIDU"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "actions": [
+        "提交网站链接"
+      ],
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "BAIDU"
+    },
+    {
+      "id": "imaotai",
+      "name": "i 茅台",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "IMAOTAI"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "actions": [
+        "提交商品预约申购"
+      ],
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "IMAOTAI"
+    },
+    {
+      "id": "mimotion",
+      "name": "小米运动",
+      "source": "sitoi",
+      "argv": [
+        "{python}",
+        "-m",
+        "dailycheckin.main",
+        "--include",
+        "MIMOTION"
+      ],
+      "files": [
+        "config.json"
+      ],
+      "status": "untested",
+      "actions": [
+        "修改账号运动步数"
+      ],
+      "result": {
+        "failed": [
+          "^第 \\d+ 个账号: ❌"
+        ]
+      },
+      "trusted_exit": false,
+      "config_key": "MIMOTION"
+    },
+    {
+      "id": "bilibili",
+      "name": "B 站",
+      "source": "bilitool",
+      "argv": [
+        "{executable}",
+        "--runTasks=Daily"
+      ],
+      "files": [
+        "cookies.json"
+      ],
+      "status": "untested",
+      "actions": [
+        "每日经验任务可能观看、分享视频和消耗硬币"
+      ],
+      "trusted_exit": false
+    },
+    {
+      "id": "netease-music",
+      "name": "网易云音乐",
+      "source": "ncmm",
+      "argv": [
+        "{executable}",
+        "--home",
+        ".",
+        "sign"
+      ],
+      "files": [
+        "config.yaml"
+      ],
+      "status": "untested",
+      "actions": [
+        "云贝子任务可包含点赞、关注、预约、收藏、发布笔记和分享"
+      ],
+      "trusted_exit": false,
+      "result": {
+        "completed": [
+          "✅ 云贝签到成功(?:[，,：:]|\\s*$)",
+          "✅ VIP乐签成功(?:[，,：:]|\\s*$)",
+          "✅ 音乐人签到成功(?:[，,：:]|\\s*$)"
+        ],
+        "failed": [
+          "❌ (?:云贝|音乐人)签到失败",
+          "❌ VIP乐签失败"
+        ]
+      }
+    },
+    {
+      "id": "leaflow",
+      "name": "Leaflow",
+      "source": "leaflow",
+      "argv": [
+        "{python}",
+        "archive/leaflow_checkin.pyleaflow_checkin.py"
+      ],
+      "files": [
+        "archive/leaflow_checkin.pyleaflow_checkin.py"
+      ],
+      "env": [
+        "LEAFLOW_COOKIE"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^\\s*✅ 成功: [1-9]\\d* \\|"
+        ],
+        "already": [
+          "^\\s*✅ 成功: 0 \\| ℹ️ 已签: [1-9]\\d* \\|"
+        ],
+        "login": [
+          "^❌ .*签到失败: (?:登录失效|被重定向到登录页|页面提示未登录)"
+        ],
+        "failed": [
+          "^\\s*✅ 成功: \\d+ \\| ℹ️ 已签: \\d+ \\| ❌ 失败: [1-9]\\d*\\s*$"
+        ]
+      },
+      "trusted_exit": false,
+      "env_defaults": {
+        "RANDOM_SIGNIN": "false",
+        "RETRY_TIMES": "1",
+        "DEBUG_MODE": "false"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "didi-hudiemon": {
+      "repo": "hudiemon/didi",
+      "revision": "2025e3a52a46ebeb37ab737d6762f31208395adb",
+      "kind": "node",
+      "install": []
+    }
+  },
+  "tasks": [
+    {
+      "id": "didi",
+      "name": "滴滴／花小猪",
+      "source": "didi-hudiemon",
+      "argv": [
+        "{executable}",
+        "{project_root}/adapters/didi_adapter.cjs",
+        "index.js",
+        "yqds.js"
+      ],
+      "files": [
+        "index.js",
+        "yqds.js"
+      ],
+      "env": [
+        "DIDI_AUTH",
+        "DIDI_PYTHON",
+        "DIDI_CHROMIUM"
+      ],
+      "actions": [
+        "领取滴滴、花小猪、加油、货运活动优惠券",
+        "福利中心签到及领取已有福利金气泡",
+        "浏览租车车型、酒店列表、机票航班列表并领取已完成任务奖励"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^DIDI (COMPLETED|PARTIAL)$"
+        ],
+        "already": [
+          "^DIDI ALREADY$"
+        ],
+        "login": [
+          "^DIDI LOGIN$"
+        ],
+        "failed": [
+          "^DIDI (FAILED|PARTIAL)$"
+        ]
+      }
+    }
+  ]
+}

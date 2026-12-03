@@ -1,0 +1,73 @@
+{
+  "sources": {
+    "wps-sign": {
+      "repo": "xiangyu1203/WPS_sign_script",
+      "revision": "00339d7d154b032c683008c029580075ab739181",
+      "kind": "python",
+      "install": [
+        [
+          "requests"
+        ]
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "tianyi",
+      "name": "天翼云盘",
+      "source": "wps-sign",
+      "argv": [
+        "{python}",
+        "{project_root}/adapters/tianyi_adapter.py",
+        "polymerization/tianyi.js"
+      ],
+      "files": [
+        "polymerization/tianyi.js"
+      ],
+      "env": [
+        "TIANYI_AUTH"
+      ],
+      "actions": [
+        "使用已有机会抽奖（三类活动）"
+      ],
+      "status": "untested",
+      "result": {
+        "completed": [
+          "^TIANYI COMPLETED$"
+        ],
+        "already": [
+          "^TIANYI ALREADY$"
+        ],
+        "login": [
+          "^TIANYI LOGIN$"
+        ],
+        "failed": [
+          "^TIANYI FAILED$"
+        ]
+      },
+      "alternatives": [
+        {
+          "source": "hub",
+          "argv": [
+            "{python}",
+            "ty_netdisk_checkin.py"
+          ],
+          "files": [
+            "ty_netdisk_checkin.py"
+          ],
+          "env": [
+            "TY_USERNAME",
+            "TY_PASSWORD"
+          ],
+          "env_defaults": {
+            "RANDOM_SIGNIN": "false"
+          },
+          "status": "known-blocked"
+        }
+      ],
+      "optional_env": [
+        "TIANYI_FAMILY"
+      ]
+    }
+  ]
+}
